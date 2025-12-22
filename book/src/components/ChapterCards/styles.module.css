@@ -1,0 +1,69 @@
+.chapterSection {
+    padding: 4rem 0;
+  }
+  
+  .chapterRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Center cards when there are fewer than 3 in a row */
+    margin: 0 -1rem; /* compensate for the card's margin */
+  }
+
+  .chapterCard {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1rem; /* This creates space between cards */
+    transition: all 0.3s ease-in-out;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    /* Flex properties for horizontal layout */
+    flex: 0 0 calc(33.333% - 2rem); /* Three cards per row, accounting for margins */
+    max-width: calc(33.333% - 2rem); /* Ensure max-width for smaller screens */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+  }
+  
+  .chapterCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .chapterLink {
+    text-decoration: none;
+    color: inherit;
+    display: block; /* Make the whole card clickable */
+  }
+  
+  .chapterLink h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #00008B;
+  }
+  
+  .chapterLink div ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1rem;
+}
+
+.chapterLink div li {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #000000;
+}
+
+  /* Responsive adjustments */
+  @media (max-width: 996px) { /* Docusaurus medium breakpoint */
+    .chapterCard {
+      flex: 0 0 calc(50% - 2rem); /* Two cards per row */
+      max-width: calc(50% - 2rem);
+    }
+  }
+
+  @media (max-width: 768px) { /* Docusaurus small breakpoint */
+    .chapterCard {
+      flex: 0 0 calc(100% - 2rem); /* One card per row */
+      max-width: calc(100% - 2rem);
+    }
+  }
